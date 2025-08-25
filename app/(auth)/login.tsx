@@ -9,8 +9,9 @@ import {
   Alert,
   KeyboardAvoidingView,
   Platform,
+  Image,
 } from 'react-native';
-import { Building2, Mail, Lock, Eye, EyeOff } from 'lucide-react-native';
+import { Mail, Lock, Eye, EyeOff } from 'lucide-react-native';
 import { useAuth } from '@/contexts/AuthContext';
 
 export default function LoginScreen() {
@@ -45,15 +46,18 @@ export default function LoginScreen() {
         {/* Logo */}
         <View style={styles.logoContainer}>
           <View style={styles.logo}>
-            <Building2 size={48} color="#FFFFFF" />
+            <Image 
+              source={require('@/assets/images/logo_fluwsy.png')}
+              style={styles.logoImage}
+              resizeMode="contain"
+            />
           </View>
-          <Text style={styles.appName}>FluwssCheck</Text>
+          <Text style={styles.appName}>Fluwsy Check</Text>
           <Text style={styles.subtitle}>Restaurant Management</Text>
         </View>
 
         {/* Login Form */}
         <View style={styles.form}>
-          <Text style={styles.formTitle}>Manager Login</Text>
           
           <View style={styles.inputContainer}>
             <Mail size={20} color="#6B7280" style={styles.inputIcon} />
@@ -131,10 +135,13 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 20,
-    backgroundColor: '#3B82F6',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 16,
+  },
+  logoImage: {
+    width: 100,
+    height: 100,
   },
   appName: {
     fontSize: 28,
@@ -187,7 +194,7 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   loginButton: {
-    backgroundColor: '#3B82F6',
+    backgroundColor: '#3f51b5',
     paddingVertical: 16,
     borderRadius: 12,
     alignItems: 'center',
@@ -202,21 +209,21 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   demoContainer: {
-    backgroundColor: '#EBF4FF',
+    backgroundColor: '#E8EAF6',
     borderRadius: 12,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#DBEAFE',
+    borderColor: '#C5CAE9',
   },
   demoTitle: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#1E40AF',
+    color: '#3f51b5',
     marginBottom: 8,
   },
   demoText: {
     fontSize: 14,
-    color: '#3730A3',
+    color: '#3949AB',
     marginBottom: 2,
   },
 });
